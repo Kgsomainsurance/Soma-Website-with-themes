@@ -416,6 +416,17 @@
     0%,100%{transform:rotate(-4deg);}
     50%{transform:rotate(4deg);}
   }
+
+  /* ---------- carrier marquee (top) ---------- */
+  .carrier-marquee{overflow:hidden;padding:18px 0 6px;background:transparent;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);}
+  .carrier-track{display:flex;align-items:center;gap:72px;width:max-content;padding-right:72px;
+    animation:carrier-scroll 45s linear infinite;opacity:.62;filter:saturate(.85);}
+  .carrier-marquee:hover .carrier-track{animation-play-state:paused;}
+  .carrier-track img{height:34px;width:auto;max-width:190px;object-fit:contain;flex:none;}
+  @keyframes carrier-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion: reduce){.carrier-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center;}}
 </style>
 </head>
 <body>
@@ -457,6 +468,8 @@
     </div>
   </div>
 </header>
+<div class="carrier-marquee" aria-label="Carriers we work with"><div class="carrier-track"><img src="assets/carriers/unitedhealthcare.jpg" alt="UnitedHealthcare"><img src="assets/carriers/progressive.jpg" alt="Progressive"><img src="assets/carriers/geico.png" alt="GEICO"><img src="assets/carriers/travelers.png" alt="Travelers"><img src="assets/carriers/safeco.svg" alt="Safeco Insurance"><img src="assets/carriers/homeowners-of-america.png" alt="Homeowners of America"><img src="assets/carriers/transamerica.jpg" alt="Transamerica"><img src="assets/carriers/foremost.png" alt="Foremost Insurance Group"><img src="assets/carriers/unitedhealthcare.jpg" alt="" aria-hidden="true"><img src="assets/carriers/progressive.jpg" alt="" aria-hidden="true"><img src="assets/carriers/geico.png" alt="" aria-hidden="true"><img src="assets/carriers/travelers.png" alt="" aria-hidden="true"><img src="assets/carriers/safeco.svg" alt="" aria-hidden="true"><img src="assets/carriers/homeowners-of-america.png" alt="" aria-hidden="true"><img src="assets/carriers/transamerica.jpg" alt="" aria-hidden="true"><img src="assets/carriers/foremost.png" alt="" aria-hidden="true"></div></div>
+
 
 <main id="top">
 
