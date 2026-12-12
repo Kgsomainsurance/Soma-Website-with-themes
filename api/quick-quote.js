@@ -125,6 +125,7 @@ export default async function handler(req, res) {
     priorDuration: clean(body.priorDuration, 30),
     roof: clean(body.roof, 20),
     roofAge: clean(body.roofAge, 3),
+    notes: String(body.notes ?? '').trim().slice(0, 1000),
   };
   const vehicles = (Array.isArray(body.vehicles) ? body.vehicles : []).slice(0, 10).map((v) => ({
     year: clean(v?.year, 4), make: clean(v?.make, 40), model: clean(v?.model, 40),
@@ -185,6 +186,7 @@ export default async function handler(req, res) {
     if (d.roof === 'New roof') lines.push(`Roof age: ${d.roofAge} years`);
   }
   if (has('Renters')) lines.push('', 'RENTERS', `ZIP ${d.zip} (use placeholder address in ZIP for EZLynx).`);
+  lines.push('', 'ADDITIONAL NOTES (optional)', d.notes ? d.notes : '(none provided)');
   lines.push('', 'CONSENT', 'Agreed to be contacted with estimate (estimate only, not a bound quote): YES');
 
   const resend = new Resend(process.env.RESEND_API_KEY);

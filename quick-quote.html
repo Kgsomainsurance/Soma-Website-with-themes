@@ -41,10 +41,12 @@
   .field{margin-bottom:12px;}
   .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
   .row3{display:grid;grid-template-columns:.8fr 1fr 1fr;gap:8px;}
-  input[type=text],input[type=number],input[type=tel],input[type=email],select{
+  input[type=text],input[type=number],input[type=tel],input[type=email],select,textarea{
     width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:46px;
   }
-  input:focus,select:focus{outline:2px solid var(--green);outline-offset:1px;}
+  textarea{min-height:96px;resize:vertical;}
+  .hint{color:var(--soft);font-size:14px;margin:-2px 0 8px;}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--green);outline-offset:1px;}
   .opts{display:flex;flex-wrap:wrap;gap:8px;}
   .opt{position:relative;flex:1 1 auto;min-width:92px;}
   .opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer;}
@@ -149,6 +151,13 @@
         <label class="q" for="roofAge">How old is the roof? (years)</label>
         <input type="number" id="roofAge" inputmode="numeric" min="0" max="60">
       </div>
+    </div>
+
+    <h2>Anything else we should know? <span style="text-transform:none;letter-spacing:0;font-weight:600;color:var(--soft);">(optional)</span></h2>
+    <div class="field">
+      <p class="hint">Use this box for any additional information that could affect your quote — for example, tickets, accidents, claims, license status, or anything else you'd like us to know. You can leave it blank.</p>
+      <label class="q" for="notes" style="position:absolute;left:-9999px;">Additional notes (optional)</label>
+      <textarea id="notes" maxlength="1000" placeholder="Optional — tickets, accidents, license status, or other details..."></textarea>
     </div>
 
     <label class="consent"><input type="checkbox" id="consent" required>
@@ -300,6 +309,7 @@
       coverage:auto?radio('coverage'):'', priorInsurance:auto?radio('prior'):'',
       priorDuration:(auto&&radio('prior')==='Yes')?radio('priorDur'):'',
       roof:home?radio('roof'):'', roofAge:(home&&radio('roof')==='New roof')?$('roofAge').value.trim():'',
+      notes:$('notes').value.trim(),
       consent:true, website:$('website').value
     };
 
