@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quick Quote — Soma Insurance Group</title>
+<meta name="description" content="Get a free auto, home or renters insurance estimate from Soma Insurance Group. Takes about a minute.">
+<style>
+  :root{
+    --navy:#14264c;
+    --green:#12915F;
+    --green-dark:#0B6B4A;
+    --bg:#F3F6FA;
+    --card:#FFFFFF;
+    --line:#D5DDE8;
+    --ink:#14202E;
+    --soft:#566677;
+    --err:#B3261E;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{--bg:#0C1626;--card:#13213A;--line:#2A3C5A;--ink:#EAF0F7;--soft:#A5B5C8;--err:#FF8A80;color-scheme:dark;}
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%;}
+  header{background:var(--navy);color:#fff;text-align:center;padding:22px 16px 26px;}
+  .brand{display:inline-flex;align-items:center;gap:10px;margin-bottom:14px;}
+  .brand-mark{background:#fff;border-radius:10px;padding:4px;display:flex;}
+  .brand img{height:38px;width:auto;display:block;}
+  .brand-name{font-weight:800;font-size:17px;letter-spacing:.02em;}
+  .brand-name span{color:#4fd6a0;}
+  h1{margin:0;font-size:clamp(24px,6.5vw,32px);line-height:1.15;font-weight:800;}
+  header p{margin:8px auto 0;color:#C9D6EC;max-width:34ch;}
+  main{max-width:560px;margin:0 auto;padding:16px 16px 40px;}
+  form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px;margin-top:-18px;position:relative;box-shadow:0 8px 24px -10px rgba(10,20,40,.25);}
+  h2{font-size:15px;margin:22px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--navy);text-transform:uppercase;letter-spacing:.05em;}
+  @media (prefers-color-scheme: dark){h2{color:#9fc0ff;}}
+  h2:first-of-type{margin-top:0;}
+  label.q,.q{display:block;font-weight:600;margin:0 0 6px;}
+  .field{margin-bottom:12px;}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .row3{display:grid;grid-template-columns:.8fr 1fr 1fr;gap:8px;}
+  input[type=text],input[type=number],input[type=tel],input[type=email],select{
+    width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:46px;
+  }
+  input:focus,select:focus{outline:2px solid var(--green);outline-offset:1px;}
+  .opts{display:flex;flex-wrap:wrap;gap:8px;}
+  .opt{position:relative;flex:1 1 auto;min-width:92px;}
+  .opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer;}
+  .opt span{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-weight:600;text-align:center;}
+  .opt input:checked + span{border-color:var(--green);background:color-mix(in srgb,var(--green) 16%,var(--card));}
+  .opt input:checked + span::before{content:"\2713";color:var(--green);font-weight:800;}
+  .opt input:focus-visible + span{outline:2px solid var(--green);outline-offset:2px;}
+  .section{margin-top:4px;}
+  .section[hidden],.sub[hidden]{display:none;}
+  .sub{margin:2px 0 12px;padding:10px 12px;border-left:3px solid var(--green);background:color-mix(in srgb,var(--green) 8%,transparent);border-radius:0 10px 10px 0;}
+  .card{border:1px dashed var(--line);border-radius:10px;padding:10px;margin-bottom:10px;}
+  .card-title{font-size:13px;color:var(--soft);font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;}
+  .rm{background:none;border:none;color:var(--err);font:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:4px;}
+  .add{background:none;border:1.5px solid var(--green);color:var(--green-dark);font:inherit;font-weight:700;border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer;margin:0 8px 10px 0;}
+  @media (prefers-color-scheme: dark){.add{color:#4fd6a0;}}
+  .consent{display:flex;gap:10px;align-items:flex-start;margin:16px 0 6px;font-size:14px;color:var(--soft);}
+  .consent input{width:22px;height:22px;margin-top:1px;flex:none;accent-color:var(--green);}
+  button.submit{width:100%;margin-top:12px;background:var(--green);color:#fff;border:none;border-radius:12px;font:inherit;font-weight:800;font-size:18px;min-height:54px;cursor:pointer;}
+  button.submit:hover{background:var(--green-dark);}
+  button.submit:disabled{opacity:.6;cursor:wait;}
+  .err{color:var(--err);font-weight:600;font-size:14px;margin-top:10px;min-height:1em;}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+  .done{display:none;text-align:center;padding:36px 12px;}
+  .done .check{width:64px;height:64px;border-radius:50%;background:var(--green);color:#fff;font-size:34px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;}
+  .done h2{border:none;text-transform:none;font-size:22px;letter-spacing:0;margin:0 0 8px;color:var(--ink);}
+  footer{text-align:center;color:var(--soft);font-size:14px;padding:6px 16px 28px;}
+  footer a{color:inherit;text-decoration:none;}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="brand-mark"><img src="assets/soma-icon.png" alt=""></span>
+    <span class="brand-name">SOMA <span>INSURANCE GROUP</span></span>
+  </div>
+  <h1>Get Your Free Insurance Estimate</h1>
+  <p>Takes about a minute. No pressure, just a number.</p>
+</header>
+
+<main>
+<form id="qq" novalidate>
+  <div id="formBody">
+    <h2>What would you like quoted?</h2>
+    <div class="field">
+      <div class="opts" role="group" aria-label="What would you like quoted?">
+        <label class="opt"><input type="checkbox" name="svc" value="Auto"><span>Auto</span></label>
+        <label class="opt"><input type="checkbox" name="svc" value="Home"><span>Home</span></label>
+        <label class="opt"><input type="checkbox" name="svc" value="Renters"><span>Renters</span></label>
+      </div>
+    </div>
+
+    <h2>About you</h2>
+    <div class="field"><label class="q" for="name">Full name</label><input type="text" id="name" autocomplete="name" required></div>
+    <div class="row">
+      <div class="field"><label class="q" for="age">Age</label><input type="number" id="age" inputmode="numeric" min="16" max="110" required></div>
+      <div class="field"><label class="q" for="marital">Marital status</label>
+        <select id="marital" required><option value="">Select</option><option>Single</option><option>Married</option><option>Divorced</option><option>Widowed</option></select></div>
+    </div>
+    <div class="field"><div class="q">Gender</div>
+      <div class="opts"><label class="opt"><input type="radio" name="gender" value="Male" required><span>Male</span></label>
+      <label class="opt"><input type="radio" name="gender" value="Female"><span>Female</span></label></div></div>
+    <div class="field"><label class="q" for="phone">Phone number</label><input type="tel" id="phone" autocomplete="tel" inputmode="tel" required></div>
+    <div class="field"><label class="q" for="email">Email address</label><input type="email" id="email" autocomplete="email" inputmode="email" required></div>
+    <div class="field"><label class="q" for="address">Home address</label><input type="text" id="address" autocomplete="street-address" required></div>
+
+    <div class="section" id="autoSec" hidden>
+      <h2>Auto</h2>
+      <div id="vehicles"></div>
+      <div id="drivers"></div>
+      <button type="button" class="add" id="addVehicle">+ Add another vehicle</button>
+      <button type="button" class="add" id="addDriver">+ Add another driver</button>
+      <div class="field"><div class="q">Coverage choice</div>
+        <div class="opts"><label class="opt"><input type="radio" name="coverage" value="Full coverage"><span>Full coverage</span></label>
+        <label class="opt"><input type="radio" name="coverage" value="Liability only"><span>Liability only</span></label></div></div>
+      <div class="field"><div class="q">Prior insurance?</div>
+        <div class="opts"><label class="opt"><input type="radio" name="prior" value="Yes"><span>Yes</span></label>
+        <label class="opt"><input type="radio" name="prior" value="No"><span>No</span></label></div></div>
+      <div class="sub" id="priorSub" hidden>
+        <div class="q">How long have you had prior insurance?</div>
+        <div class="opts"><label class="opt"><input type="radio" name="priorDur" value="6 months"><span>6 months</span></label>
+        <label class="opt"><input type="radio" name="priorDur" value="3 years or more"><span>3 years or more</span></label></div>
+      </div>
+    </div>
+
+    <div class="section" id="homeSec" hidden>
+      <h2>Home</h2>
+      <div class="field"><div class="q">Roof</div>
+        <div class="opts"><label class="opt"><input type="radio" name="roof" value="Default roof"><span>Default roof</span></label>
+        <label class="opt"><input type="radio" name="roof" value="New roof"><span>New roof</span></label></div></div>
+      <div class="sub" id="roofSub" hidden>
+        <label class="q" for="roofAge">How old is the roof? (years)</label>
+        <input type="number" id="roofAge" inputmode="numeric" min="0" max="60">
+      </div>
+    </div>
+
+    <label class="consent"><input type="checkbox" id="consent" required>
+      <span>I agree to be contacted by Soma Insurance Group with my estimate. This is an estimate only, not a bound quote.</span></label>
+
+    <div class="hp" aria-hidden="true"><label>Website<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+
+    <button type="submit" class="submit" id="submitBtn">Get My Estimate</button>
+    <div class="err" id="err" role="alert"></div>
+  </div>
+
+  <div class="done" id="done" role="status">
+    <div class="check">&#10003;</div>
+    <h2>Thanks! We got your request and will be in touch with your estimate.</h2>
+  </div>
+</form>
+</main>
+
+<footer>Soma Insurance Group &middot; <a href="tel:3464418001">346-441-8001</a> &middot; <a href="https://somainsurancegroup.com">somainsurancegroup.com</a></footer>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var svc = Array.prototype.slice.call(document.querySelectorAll('input[name=svc]'));
+  var autoSec=$('autoSec'), homeSec=$('homeSec');
+
+  function checked(v){ return svc.some(function(c){return c.value===v && c.checked;}); }
+  function radio(n){ var r=document.querySelector('input[name='+n+']:checked'); return r?r.value:''; }
+
+  // Show or hide a block and make its fields count (or not) for validation
+  function toggle(el, show){
+    el.hidden = !show;
+    Array.prototype.forEach.call(el.querySelectorAll('input,select'), function(i){ i.disabled = !show; });
+  }
+  function sync(){
+    toggle(autoSec, checked('Auto'));
+    toggle(homeSec, checked('Home'));
+    toggle($('priorSub'), checked('Auto') && radio('prior')==='Yes');
+    toggle($('roofSub'), checked('Home') && radio('roof')==='New roof');
+  }
+  svc.forEach(function(c){ c.addEventListener('change', sync); });
+  Array.prototype.forEach.call(document.querySelectorAll('input[name=prior],input[name=roof]'), function(r){ r.addEventListener('change', sync); });
+
+  // Vehicles and drivers
+  function vehicleCard(n){
+    var d=document.createElement('div'); d.className='card vcard';
+    d.innerHTML='<div class="card-title"><span>Vehicle '+n+'</span>'+(n>1?'<button type="button" class="rm">Remove</button>':'')+'</div>'+
+      '<div class="row3"><input type="number" inputmode="numeric" placeholder="Year" min="1950" max="2100" class="v-year" aria-label="Vehicle year" required>'+
+      '<input type="text" placeholder="Make" class="v-make" aria-label="Vehicle make" required>'+
+      '<input type="text" placeholder="Model" class="v-model" aria-label="Vehicle model" required></div>';
+    return d;
+  }
+  function driverCard(n){
+    var d=document.createElement('div'); d.className='card dcard';
+    d.innerHTML='<div class="card-title"><span>Additional driver '+n+'</span><button type="button" class="rm">Remove</button></div>'+
+      '<div class="row"><input type="text" placeholder="Full name" class="d-name" aria-label="Driver full name" required>'+
+      '<input type="number" inputmode="numeric" placeholder="Age" min="14" max="110" class="d-age" aria-label="Driver age" required></div>';
+    return d;
+  }
+  function renumber(){
+    Array.prototype.forEach.call(document.querySelectorAll('.vcard .card-title span'), function(s,i){ s.textContent='Vehicle '+(i+1); });
+    Array.prototype.forEach.call(document.querySelectorAll('.dcard .card-title span'), function(s,i){ s.textContent='Additional driver '+(i+1); });
+  }
+  $('vehicles').appendChild(vehicleCard(1));
+  $('addVehicle').onclick=function(){
+    var n=document.querySelectorAll('.vcard').length+1;
+    if(n>10) return; $('vehicles').appendChild(vehicleCard(n));
+  };
+  $('addDriver').onclick=function(){
+    var n=document.querySelectorAll('.dcard').length+1;
+    if(n>10) return; $('drivers').appendChild(driverCard(n));
+  };
+  document.addEventListener('click', function(e){
+    if(e.target.classList.contains('rm')){ e.target.closest('.card').remove(); renumber(); }
+  });
+  sync();
+
+  function fail(msg, el){
+    $('err').textContent=msg;
+    if(el){ el.scrollIntoView({behavior:'smooth',block:'center'}); if(el.focus) try{el.focus({preventScroll:true});}catch(_){} }
+    return false;
+  }
+
+  $('qq').addEventListener('submit', function(e){
+    e.preventDefault();
+    $('err').textContent='';
+    var services=svc.filter(function(c){return c.checked;}).map(function(c){return c.value;});
+    if(!services.length) return fail('Please choose what you would like quoted.', svc[0]);
+
+    var fields=[['name','your full name'],['age','your age'],['marital','your marital status']];
+    for(var i=0;i<fields.length;i++){ if(!$(fields[i][0]).value.trim()) return fail('Please enter '+fields[i][1]+'.', $(fields[i][0])); }
+    if(!radio('gender')) return fail('Please choose a gender.', document.querySelector('input[name=gender]'));
+    if(!$('phone').value.trim()) return fail('Phone number is required.', $('phone'));
+    var em=$('email').value.trim();
+    if(!em) return fail('Email address is required.', $('email'));
+    if(!/^\S+@\S+\.\S+$/.test(em)) return fail('Please enter a valid email address.', $('email'));
+    if(!$('address').value.trim()) return fail('Please enter your home address.', $('address'));
+
+    var vehicles=[], drivers=[];
+    if(services.indexOf('Auto')>-1){
+      var vc=document.querySelectorAll('.vcard');
+      for(var v=0;v<vc.length;v++){
+        var y=vc[v].querySelector('.v-year'), mk=vc[v].querySelector('.v-make'), md=vc[v].querySelector('.v-model');
+        if(!y.value.trim()||!mk.value.trim()||!md.value.trim()) return fail('Please fill in the year, make and model for each vehicle.', !y.value.trim()?y:(!mk.value.trim()?mk:md));
+        vehicles.push({year:y.value.trim(),make:mk.value.trim(),model:md.value.trim()});
+      }
+      var dc=document.querySelectorAll('.dcard');
+      for(var k=0;k<dc.length;k++){
+        var dn=dc[k].querySelector('.d-name'), da=dc[k].querySelector('.d-age');
+        if(!dn.value.trim()||!da.value.trim()) return fail('Please fill in a name and age for each additional driver, or remove the extra driver.', !dn.value.trim()?dn:da);
+        drivers.push({name:dn.value.trim(),age:da.value.trim()});
+      }
+      if(!radio('coverage')) return fail('Please choose full coverage or liability only.', document.querySelector('input[name=coverage]'));
+      if(!radio('prior')) return fail('Please tell us if you have prior insurance.', document.querySelector('input[name=prior]'));
+      if(radio('prior')==='Yes' && !radio('priorDur')) return fail('Please tell us how long you have had prior insurance.', document.querySelector('input[name=priorDur]'));
+    }
+    if(services.indexOf('Home')>-1){
+      if(!radio('roof')) return fail('Please choose your roof type.', document.querySelector('input[name=roof]'));
+      if(radio('roof')==='New roof' && !$('roofAge').value.trim()) return fail('Please enter how old the roof is.', $('roofAge'));
+    }
+    if(!$('consent').checked) return fail('Please check the box to agree to be contacted.', $('consent'));
+
+    var auto=services.indexOf('Auto')>-1, home=services.indexOf('Home')>-1;
+    var payload={
+      services:services, name:$('name').value.trim(), age:$('age').value.trim(), gender:radio('gender'),
+      marital:$('marital').value, phone:$('phone').value.trim(), email:em, address:$('address').value.trim(),
+      vehicles:vehicles, drivers:drivers,
+      coverage:auto?radio('coverage'):'', priorInsurance:auto?radio('prior'):'',
+      priorDuration:(auto&&radio('prior')==='Yes')?radio('priorDur'):'',
+      roof:home?radio('roof'):'', roofAge:(home&&radio('roof')==='New roof')?$('roofAge').value.trim():'',
+      consent:true, website:$('website').value
+    };
+
+    var btn=$('submitBtn'); btn.disabled=true; btn.textContent='Sending...';
+    fetch('/api/quick-quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){ return r.json().catch(function(){return {};}).then(function(j){ return {ok:r.ok,j:j}; }); })
+      .then(function(res){
+        if(!res.ok) throw new Error(res.j.error||'fail');
+        $('formBody').style.display='none'; $('done').style.display='block';
+        window.scrollTo({top:0,behavior:'smooth'});
+      })
+      .catch(function(){
+        btn.disabled=false; btn.textContent='Get My Estimate';
+        $('err').textContent='Something went wrong. Please try again or call 346-441-8001.';
+      });
+  });
+})();
+</script>
+</body>
+</html>
