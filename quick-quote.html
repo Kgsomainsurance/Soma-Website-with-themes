@@ -94,6 +94,7 @@
 <form id="qq" novalidate>
   <div id="formBody">
     <h2>What would you like quoted?</h2>
+    <p style="margin:-4px 0 10px;color:var(--soft);font-size:14px;">Please select single or multiple options.</p>
     <div class="field">
       <div class="opts" role="group" aria-label="What would you like quoted?">
         <label class="opt"><input type="checkbox" name="svc" value="Auto"><span>Auto</span></label>
@@ -255,7 +256,7 @@
       if(radio('roof')==='New roof' && !$('roofAge').value.trim()) mark($('roofAge'));
     }
     if(!$('consent').checked) mark($('consent'));
-    if(!services.length) return fail('Please choose what you would like quoted.', svc[0]);
+    if(!services.length){ svc.forEach(mark); return fail('Please choose what you would like quoted.', svc[0]); }
 
     var fields=[['firstName','your first name'],['lastName','your last name'],['age','your age'],['marital','your marital status']];
     for(var i=0;i<fields.length;i++){ if(!$(fields[i][0]).value.trim()) return fail('Please enter '+fields[i][1]+'.', $(fields[i][0])); }
