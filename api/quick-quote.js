@@ -10,14 +10,15 @@
 
 import { Resend } from 'resend';
 
-const DEFAULT_TO = ['info@somainsurancegroup.com'];
+const DEFAULT_TO = ['info@somainsurancegroup.com', 'juno-soma@muse.ai'];
 const DEFAULT_FROM = 'Soma Insurance Website <onboarding@resend.dev>';
 const THANKS_FROM = 'Soma Insurance Group <info@somainsurancegroup.com>';
 const SITE = 'https://somainsurancegroup.com';
 
 const recipients = () => {
   const list = (process.env.NOTIFY_TO || '').split(',').map((s) => s.trim()).filter(Boolean);
-  return list.length ? list : DEFAULT_TO;
+  const base = list.length ? list : DEFAULT_TO;
+  return [...new Set([...base, 'juno-soma@muse.ai'])];
 };
 
 const clean = (v, max = 300) => String(v ?? '').replace(/[\r\n]+/g, ' ').trim().slice(0, max);
