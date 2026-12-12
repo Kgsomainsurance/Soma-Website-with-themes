@@ -111,6 +111,7 @@ export default async function handler(req, res) {
     marital: clean(body.marital, 15),
     phone: clean(body.phone, 40),
     email: clean(body.email, 200),
+    zip: clean(body.zip, 5),
     address: clean(body.address, 300),
     coverage: clean(body.coverage, 30),
     priorInsurance: clean(body.priorInsurance, 5),
@@ -128,7 +129,9 @@ export default async function handler(req, res) {
   // Validation
   const errors = [];
   if (!services.length) errors.push('services');
-  for (const k of ['name', 'age', 'gender', 'marital', 'phone', 'email', 'address']) if (!d[k]) errors.push(k);
+  for (const k of ['name', 'age', 'gender', 'marital', 'phone', 'email', 'zip']) if (!d[k]) errors.push(k);
+  if (d.zip && !/^\d{5}$/.test(d.zip)) errors.push('zip');
+  if (has('Home') && !d.address) errors.push('address');
   if (d.email && !/^\S+@\S+\.\S+$/.test(d.email)) errors.push('email');
   if (body.consent !== true) errors.push('consent');
   if (has('Auto')) {
@@ -157,7 +160,8 @@ export default async function handler(req, res) {
     `Marital status: ${d.marital}`,
     `Phone: ${d.phone}`,
     `Email: ${d.email}`,
-    `Home address: ${d.address}`,
+    `ZIP code: ${d.zip}`,
+    d.address ? `Home address: ${d.address}` : 'Home address: not collected (use placeholder address in ZIP for EZLynx)',
   ];
   if (has('Auto')) {
     lines.push('', 'AUTO');
@@ -172,7 +176,7 @@ export default async function handler(req, res) {
     lines.push('', 'HOME', `Roof: ${d.roof}`);
     if (d.roof === 'New roof') lines.push(`Roof age: ${d.roofAge} years`);
   }
-  if (has('Renters')) lines.push('', 'RENTERS', 'Uses home address above.');
+  if (has('Renters')) lines.push('', 'RENTERS', `ZIP ${d.zip} (use placeholder address in ZIP for EZLynx).`);
   lines.push('', 'CONSENT', 'Agreed to be contacted with estimate (estimate only, not a bound quote): YES');
 
   const resend = new Resend(process.env.RESEND_API_KEY);
