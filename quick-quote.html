@@ -72,10 +72,16 @@
   .done h2{border:none;text-transform:none;font-size:22px;letter-spacing:0;margin:0 0 8px;color:var(--ink);}
   footer{text-align:center;color:var(--soft);font-size:14px;padding:6px 16px 28px;}
   footer a{color:inherit;text-decoration:none;}
+  .missing{border-color:#e05252 !important;box-shadow:0 0 0 3px rgba(224,82,82,.35),0 0 14px rgba(224,82,82,.45) !important;background:rgba(224,82,82,.08) !important;}
+  .opt.missing span{border-color:#e05252 !important;box-shadow:0 0 0 3px rgba(224,82,82,.35),0 0 14px rgba(224,82,82,.45) !important;background:rgba(224,82,82,.10) !important;}
+  .back-home{position:absolute;top:14px;left:16px;color:#fff;text-decoration:none;font-weight:600;font-size:14px;opacity:.92;}
+  .back-home:hover{opacity:1;text-decoration:underline;}
+  header{position:relative;}
 </style>
 </head>
 <body>
 <header>
+  <a class="back-home" href="https://somainsurancegroup.com">&larr; Back to home page</a>
   <div class="brand">
     <span class="brand-mark"><img src="assets/soma-icon.png" alt=""></span>
     <span class="brand-name">SOMA <span>INSURANCE GROUP</span></span>
@@ -97,7 +103,10 @@
     </div>
 
     <h2>About you</h2>
-    <div class="field"><label class="q" for="name">Full name</label><input type="text" id="name" autocomplete="name" required></div>
+    <div class="row">
+      <div class="field"><label class="q" for="firstName">First name</label><input type="text" id="firstName" autocomplete="given-name" required></div>
+      <div class="field"><label class="q" for="lastName">Last name</label><input type="text" id="lastName" autocomplete="family-name" required></div>
+    </div>
     <div class="row">
       <div class="field"><label class="q" for="age">Age</label><input type="number" id="age" inputmode="numeric" min="16" max="110" required></div>
       <div class="field"><label class="q" for="marital">Marital status</label>
@@ -217,8 +226,11 @@
   });
   sync();
 
+  function mark(el){ if(!el) return; var t=el.closest('.opt')||el; t.classList.add('missing');
+    el.addEventListener('input',function(){t.classList.remove('missing');},{once:true});
+    el.addEventListener('change',function(){t.classList.remove('missing');},{once:true}); }
   function fail(msg, el){
-    $('err').textContent=msg;
+    $('err').textContent=msg; mark(el);
     if(el){ el.scrollIntoView({behavior:'smooth',block:'center'}); if(el.focus) try{el.focus({preventScroll:true});}catch(_){} }
     return false;
   }
@@ -226,10 +238,26 @@
   $('qq').addEventListener('submit', function(e){
     e.preventDefault();
     $('err').textContent='';
+    document.querySelectorAll('.missing').forEach(function(e){e.classList.remove('missing');});
     var services=svc.filter(function(c){return c.checked;}).map(function(c){return c.value;});
+    // glow every incomplete required field
+    ['firstName','lastName','age','marital','phone','email','zip'].forEach(function(id){ if(!$(id).value.trim()) mark($(id)); });
+    if(!radio('gender')) document.querySelectorAll('input[name=gender]').forEach(mark);
+    if(services.indexOf('Home')>-1 && !$('address').value.trim()) mark($('address'));
+    if(services.indexOf('Auto')>-1){
+      document.querySelectorAll('.vcard input,.dcard input').forEach(function(i){ if(!i.value.trim()) mark(i); });
+      if(!radio('coverage')) document.querySelectorAll('input[name=coverage]').forEach(mark);
+      if(!radio('prior')) document.querySelectorAll('input[name=prior]').forEach(mark);
+      if(radio('prior')==='Yes' && !radio('priorDur')) document.querySelectorAll('input[name=priorDur]').forEach(mark);
+    }
+    if(services.indexOf('Home')>-1){
+      if(!radio('roof')) document.querySelectorAll('input[name=roof]').forEach(mark);
+      if(radio('roof')==='New roof' && !$('roofAge').value.trim()) mark($('roofAge'));
+    }
+    if(!$('consent').checked) mark($('consent'));
     if(!services.length) return fail('Please choose what you would like quoted.', svc[0]);
 
-    var fields=[['name','your full name'],['age','your age'],['marital','your marital status']];
+    var fields=[['firstName','your first name'],['lastName','your last name'],['age','your age'],['marital','your marital status']];
     for(var i=0;i<fields.length;i++){ if(!$(fields[i][0]).value.trim()) return fail('Please enter '+fields[i][1]+'.', $(fields[i][0])); }
     if(!radio('gender')) return fail('Please choose a gender.', document.querySelector('input[name=gender]'));
     if(!$('phone').value.trim()) return fail('Phone number is required.', $('phone'));
@@ -265,7 +293,7 @@
 
     var auto=services.indexOf('Auto')>-1, home=services.indexOf('Home')>-1;
     var payload={
-      services:services, name:$('name').value.trim(), age:$('age').value.trim(), gender:radio('gender'),
+      services:services, firstName:$('firstName').value.trim(), lastName:$('lastName').value.trim(), name:($('firstName').value.trim()+' '+$('lastName').value.trim()).trim(), age:$('age').value.trim(), gender:radio('gender'),
       marital:$('marital').value, phone:$('phone').value.trim(), email:em, zip:$('zip').value.trim(), address:(services.indexOf('Home')>-1?$('address').value.trim():''),
       vehicles:vehicles, drivers:drivers,
       coverage:auto?radio('coverage'):'', priorInsurance:auto?radio('prior'):'',

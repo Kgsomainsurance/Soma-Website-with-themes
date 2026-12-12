@@ -109,7 +109,9 @@ export default async function handler(req, res) {
   const has = (s) => services.includes(s);
 
   const d = {
-    name: clean(body.name),
+    firstName: clean(body.firstName,80),
+    lastName: clean(body.lastName,80),
+    name: clean(body.name) || clean(`${body.firstName||''} ${body.lastName||''}`),
     age: clean(body.age, 3),
     gender: clean(body.gender, 10),
     marital: clean(body.marital, 15),
@@ -158,7 +160,8 @@ export default async function handler(req, res) {
     `QUOTING: ${services.join(', ')}`,
     '',
     'PERSONAL INFO',
-    `Full name: ${d.name}`,
+    `First name: ${d.firstName}`,
+    `Last name: ${d.lastName}`,
     `Age: ${d.age}`,
     `Gender: ${d.gender}`,
     `Marital status: ${d.marital}`,
