@@ -63,7 +63,7 @@ function thankYouHtml(firstName, services) {
 </p>
 </td></tr>
 <tr><td style="padding:18px 40px 0;font-size:12.5px;line-height:1.55;color:#5a6b7d;"><p style="margin:0;"><em>Disclaimer: This is an estimate only and not a bound quote or guarantee of coverage. It was generated without checking for claims, accidents, tickets, or other incidents, and is based on standard coverage limits. Final pricing and eligibility are subject to verification of your driving record, claims history, and preferred coverage options, and coverage limits can be modified to meet your needs.</em></p></td></tr>
-<tr><td align="center" style="padding:22px 20px 6px;line-height:0;font-size:0;"><img src="${SITE}/assets/email/tagline.png" width="540" alt="Soma to Ensure. Soma to Save." style="display:block;border:0;width:540px;max-width:92%;height:auto;"></td></tr>
+<tr><td align="center" style="padding:22px 20px 6px;line-height:0;font-size:0;"><img src="${SITE}/assets/email/tagline.png" width="540" alt="Soma to Insure. Soma to Save." style="display:block;border:0;width:540px;max-width:92%;height:auto;"></td></tr>
 <tr><td style="padding:8px 0 0;line-height:0;font-size:0;"><img src="${SITE}/assets/email/letter-footer.jpg" width="640" alt="" style="display:block;border:0;width:100%;height:auto;"></td></tr>
 </table>
 </td></tr></table></body></html>`;
@@ -88,7 +88,7 @@ Review us on Google: https://share.google/A1SboWCa3DiRdsCl2
 
 Disclaimer: This is an estimate only and not a bound quote or guarantee of coverage. It was generated without checking for claims, accidents, tickets, or other incidents, and is based on standard coverage limits. Final pricing and eligibility are subject to verification of your driving record, claims history, and preferred coverage options, and coverage limits can be modified to meet your needs.
 
-Soma to Ensure. Soma to Save.`;
+Soma to Insure. Soma to Save.`;
 }
 
 export default async function handler(req, res) {
