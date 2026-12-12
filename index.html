@@ -468,7 +468,7 @@
     </div>
   </div>
 </header>
-<div class="carrier-marquee" aria-label="Carriers we work with"><div class="carrier-track"><img src="assets/carriers/unitedhealthcare.jpg" alt="UnitedHealthcare"><img src="assets/carriers/progressive.jpg" alt="Progressive"><img src="assets/carriers/geico.png" alt="GEICO"><img src="assets/carriers/travelers.png" alt="Travelers"><img src="assets/carriers/safeco.svg" alt="Safeco Insurance"><img src="assets/carriers/homeowners-of-america.png" alt="Homeowners of America"><img src="assets/carriers/transamerica.jpg" alt="Transamerica"><img src="assets/carriers/foremost.png" alt="Foremost Insurance Group"><img src="assets/carriers/unitedhealthcare.jpg" alt="" aria-hidden="true"><img src="assets/carriers/progressive.jpg" alt="" aria-hidden="true"><img src="assets/carriers/geico.png" alt="" aria-hidden="true"><img src="assets/carriers/travelers.png" alt="" aria-hidden="true"><img src="assets/carriers/safeco.svg" alt="" aria-hidden="true"><img src="assets/carriers/homeowners-of-america.png" alt="" aria-hidden="true"><img src="assets/carriers/transamerica.jpg" alt="" aria-hidden="true"><img src="assets/carriers/foremost.png" alt="" aria-hidden="true"></div></div>
+<div class="carrier-marquee" aria-label="Carriers we work with"><div class="carrier-track"><img src="assets/carriers/unitedhealthcare.jpg" alt="UnitedHealthcare"><img src="assets/carriers/progressive.png" alt="Progressive" style="height:30px"><img src="assets/carriers/geico.png" alt="GEICO"><img src="assets/carriers/travelers.png" alt="Travelers"><img src="assets/carriers/safeco.svg" alt="Safeco Insurance"><img src="assets/carriers/homeowners-of-america.png" alt="Homeowners of America"><img src="assets/carriers/transamerica.jpg" alt="Transamerica"><img src="assets/carriers/foremost.png" alt="Foremost Insurance Group"><img src="assets/carriers/liberty-mutual.png" alt="Liberty Mutual Insurance" style="height:44px"><img src="assets/carriers/unitedhealthcare.jpg" alt="" aria-hidden="true"><img src="assets/carriers/progressive.png" alt="" aria-hidden="true" style="height:30px"><img src="assets/carriers/geico.png" alt="" aria-hidden="true"><img src="assets/carriers/travelers.png" alt="" aria-hidden="true"><img src="assets/carriers/safeco.svg" alt="" aria-hidden="true"><img src="assets/carriers/homeowners-of-america.png" alt="" aria-hidden="true"><img src="assets/carriers/transamerica.jpg" alt="" aria-hidden="true"><img src="assets/carriers/foremost.png" alt="" aria-hidden="true"><img src="assets/carriers/liberty-mutual.png" alt="" aria-hidden="true" style="height:44px"></div></div>
 
 
 <main id="top">
@@ -601,6 +601,7 @@
         <form id="bookForm" onsubmit="return submitBooking(event)">
           <div class="field">
             <label>Which line of coverage?</label>
+            <p style="margin:2px 0 8px;color:var(--ink-soft);font-size:13.5px;">Please select single or multiple options to quote.</p>
             <div class="line-picker" id="linePicker">
               <div class="line-opt" data-val="Auto">Auto</div>
               <div class="line-opt" data-val="Home">Home</div>
@@ -692,7 +693,7 @@
         <div class="carrier-tile"><img src="assets/carriers/manhattanlife.jpg" alt="ManhattanLife"></div>
         <div class="carrier-tile"><img src="assets/carriers/mutual-of-omaha.jpg" alt="Mutual of Omaha"></div>
         <div class="carrier-tile"><img src="assets/carriers/national-general.jpg" alt="National General, an Allstate company"></div>
-        <div class="carrier-tile"><img src="assets/carriers/progressive.jpg" alt="Progressive"></div>
+        <div class="carrier-tile"><img src="assets/carriers/progressive.png" alt="Progressive" style="height:30px"></div>
         <div class="carrier-tile"><img src="assets/carriers/sagesure.jpg" alt="SageSure"></div>
         <div class="carrier-tile"><img src="assets/carriers/swyfft.jpg" alt="Swyfft"></div>
         <div class="carrier-tile"><img src="assets/carriers/transamerica.jpg" alt="Transamerica"></div>
@@ -867,15 +868,15 @@ function toggleCov(i){
 
 /* ---------------- Line picker on booking form ---------------- */
 const linePicker = document.getElementById('linePicker');
-let selectedLine = null;
+let selectedLines = [];
 linePicker.querySelectorAll('.line-opt').forEach(opt=>{
-  opt.addEventListener('click', ()=>selectLine(opt.dataset.val));
+  opt.addEventListener('click', ()=>toggleLine(opt.dataset.val));
 });
-function selectLine(val){
-  selectedLine = val;
-  linePicker.querySelectorAll('.line-opt').forEach(o=>o.classList.toggle('active', o.dataset.val===val));
+function toggleLine(val){
+  selectedLines = selectedLines.includes(val) ? selectedLines.filter(v=>v!==val) : [...selectedLines, val];
+  linePicker.querySelectorAll('.line-opt').forEach(o=>o.classList.toggle('active', selectedLines.includes(o.dataset.val)));
 }
-function preselectLine(val){ selectLine(val); }
+function preselectLine(val){ if(!selectedLines.includes(val)) toggleLine(val); }
 
 /* ---------------- Booking submit (db capability) ---------------- */
 const TEAM_EMAILS = ['chris@somainsurancegroup.com', 'kevin@somainsurancegroup.com'];
@@ -884,7 +885,7 @@ let lastEntry = null;
 async function submitBooking(e){
   e.preventDefault();
   const entry = {
-    line: selectedLine || 'Not specified',
+    line: selectedLines.length ? selectedLines.join(', ') : 'Not specified',
     name: document.getElementById('bName').value,
     phone: document.getElementById('bPhone').value,
     email: document.getElementById('bEmail').value,
@@ -973,7 +974,7 @@ function resetBooking(){
   document.getElementById('bookForm').style.display = 'block';
   document.getElementById('successBox').classList.remove('show');
   document.getElementById('notifyRow').style.display = 'flex';
-  selectedLine = null;
+  selectedLines = [];
   linePicker.querySelectorAll('.line-opt').forEach(o=>o.classList.remove('active'));
   lastEntry = null;
 }
